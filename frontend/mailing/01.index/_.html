@@ -2,7 +2,14 @@
 
 <!--define:title-->Sistema de Correos<!--/define:title-->
 
+<!--define:head-->
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
+
+  <script type="text/javascript" src="/mailing/01.index/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
   <script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = {{data:JSON.stringify(doc.roles)}};
@@ -26,7 +33,7 @@
   <div class="d-flex">
 		<aside class="border border-end bg-body-tertiary min-vh-100 flex-shrink-0 offcanvas-md offcanvas-end" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel" style="width: 300px;">
 			<nav class="nav flex-column px-3 mt-4">
-        <a class="nav-link" href="/">Inicio</a>
+        <a class="nav-link" href="/" id="a-home">Inicio</a>
         
         <a class="nav-link" type="button" title="Eliminar"
           v-on:click="mailing.deleteRegistros()"  
@@ -37,7 +44,7 @@
       </nav>
       
       <div class="p-3 border-top" v-show="perfil.hasRole('root')">
-        <a class="btn btn-outline-secondary w-100" href="/admin/configuration">
+        <a class="btn btn-outline-secondary w-100" href="/admin/configuration" id="a-config">
           Configuración
         </a>
       </div>
@@ -47,17 +54,17 @@
 		<main class="flex-grow-1 px-md-4 mb-4" style="min-width: 0;">
       
       <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
-        <h4 class="m-0" v-on:dblclick="mailing.refresh()" title="Doble click para refrescar">
+        <h4 class="m-0" v-on:dblclick="mailing.refresh()" title="Doble click para refrescar" id="h4-title">
           <i class="fas fa-envelope me-2 text-primary"></i>Lista de Correos
         </h4>
-        <a class="btn btn-primary d-flex align-items-center" href="/form">
+        <a class="btn btn-primary d-flex align-items-center" href="/form" id="a-new">
           <i class="fa fa-envelope me-2"></i><span>Nuevo Correo</span>
         </a>
       </div>
 
       <div class="card shadow-sm mb-4">
         <div class="card-body p-0">
-          <div class="p-3 bg-light border-bottom d-flex gap-2">
+          <div class="p-3 bg-light border-bottom d-flex gap-2" id="dv-filter">
             <div class="input-group flex-grow-1">
               <button
                 type="button"
@@ -78,7 +85,7 @@
           
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-              <thead class="table-light">
+              <thead class="table-light" id="tbl-data">
                 <tr>
                   <th>#</th>
                   <th v-on:dblclick="mailing.sort('to')">Email</th>
@@ -104,7 +111,7 @@
                   </td>
                   <td><small>{{row.created_formatted}}</small></td>
                   <td><small>{{row.updated_formatted}}</small></td>
-                  <td class="text-center">
+                  <td class="text-center" id="td-tries">
                     
                     <button class="btn btn-sm btn-info" 
                       :class="(row.triesCount > 2) ? 'btn-danger' : (row.triesCount > 1) ? 'btn-warning' : (row.triesCount <= 1) ? 'btn-success': ''"
@@ -112,12 +119,12 @@
                       {{row.triesCount}}
                     </button>
                   </td>
-                  <td class="text-center">
+                  <td class="text-center" id="td-status">
                     <span :class="row.sended ? 'text-success' : 'text-warning'" class="badge rounded-pill bg-soft-primary text-primary border border-primary border-opacity-25 me-1">
                       {{row.sended ? 'Enviado' : 'Pendiente'}}
                     </span>
                   </td>
-                  <td class="text-center" >
+                  <td class="text-center" id="td-campaign">
                     <span class="badge rounded-pill bg-success bg-opacity-10 text-success"
                       v-show="row.campaign && row.campaign != ''"
                       v-on:click="mailing.copyCampaign(row.campaign)"
@@ -125,7 +132,7 @@
                       <i class="fa fa-check"></i>
                     </span>
                   </td>
-                  <td class="text-center">
+                  <td class="text-center" id="td-seen">
                     <button class="btn btn-sm btn-info" v-on:click="mailing.loadSeen(row)">
                       {{row.seen || 0}}
                     </button>
@@ -133,12 +140,12 @@
                       
                     </span>-->
                   </td>
-                  <td class="text-center">
+                  <td class="text-center" id="td-eye">
                     <button class="btn btn-sm btn-info" v-on:click="mailing.read(row.id)">
                       <i class="fa fa-eye"></i>
                     </button>
                   </td>
-                  <td class="text-center" v-show="mailing.can_goto_database">
+                  <td class="text-center" v-show="mailing.can_goto_database" id="td-database">
                     <a target="_blank" class="btn btn-sm btn-outline-primary" :href="row.link_host_database">
                       <i class="fa fa-database"></i>
                     </a>
