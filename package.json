@@ -21,7 +21,7 @@
     ]
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "1.20.0",
+    "cl.jotacalderon.cf.framework": "1.21.2",
     "nodemailer": "10.6.3",
     "zod": "4.6.7",
     "luxon": "3.7.2",
