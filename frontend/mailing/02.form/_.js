@@ -193,7 +193,8 @@ mailing.prototype.render = async function() {
 			throw new Error(respuesta.error)
 		}
 		this.newdoc.html = respuesta.data;
-    $('#dvRender').html(this.newdoc.html);
+    
+    $('#dvRender').html(this.newdoc.html.replace('/seen/{{data:doc.hash}}.png','/mailing/px.png'));
 	} catch (error) {
 		this.parent.loader.active = false;
     await this.parent.modal.notify(error, 'error');
