@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/02.core.multidomain/controller.js';
 
-const controlador = require('./lib/02.core.multidomain/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/mailing:

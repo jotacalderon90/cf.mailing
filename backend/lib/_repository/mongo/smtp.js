@@ -1,11 +1,10 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import mongodb from 'cl.jotacalderon.cf.framework/lib/mongodb.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const mongodb = require('cl.jotacalderon.cf.framework/lib/mongodb');
+import AppError from '../../error.js';
 
-const AppError = require('../../error');
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const mapRow = function (row) {
   row.id = row._id.toString();
@@ -17,7 +16,7 @@ const validId = /^[a-f0-9]{24}$/;
 
 const name_collection = 'smtp';
 
-module.exports = {
+export default {
   total: async function (query, options) {
     try {
       const total = await mongodb.count(name_collection, query, options);

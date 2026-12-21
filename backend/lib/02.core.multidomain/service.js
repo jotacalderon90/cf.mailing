@@ -1,19 +1,19 @@
-'use strict';
+import crypto from 'crypto';
+import fs from 'fs';
+import { DateTime } from 'luxon';
 
-const crypto = require('crypto');
-const fs = require('fs');
-const { DateTime } = require('luxon');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import render from 'cl.jotacalderon.cf.framework/lib/render.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const render = require('cl.jotacalderon.cf.framework/lib/render');
+import constants from './constants.js';
 
-const constants = require('./constants');
+import unsubscribe from '../unsubscribe.js';
 
-const unsubscribe = require('../unsubscribe');
+import repository from '../_repository/_.js';
+const { smtp, mailing } = repository;
 
-const { smtp, mailing } = require('../_repository/_');
-
-module.exports = {
+export default {
   create: async function (input) {
     try {
       //1° - Obtener dato de configuración para el dominio padre

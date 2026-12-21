@@ -1,15 +1,14 @@
-'use strict';
-
 /*20261107: 
 Para poder separar mailing de servidor donde esté archivosprivados debo gestionar plantillas de manera independiente, 
 actualmente en docker-compose ingreso los volúmenes pero eso desaparecerá
 esta libreria se conectará a archivosprivados y sera recargada por un cron
 */
 
-const crypto = require('crypto');
+import crypto from 'crypto';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
 const pathTemplates = '/archivosprivados/plantillas-de-correo';
 const apiBase = '/api/integration';
@@ -31,7 +30,7 @@ const getOptions = function(host) {
   }
 }
 
-module.exports = {
+export default {
   
   collection: async function (host) {
     

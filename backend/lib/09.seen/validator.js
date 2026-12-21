@@ -1,8 +1,6 @@
-'use strict';
+import { z } from 'zod';
 
-const { z } = require('zod');
-
-module.exports = {
+export default {
   create: z.object({
     hash: z.string().endsWith('.png'),
   }),

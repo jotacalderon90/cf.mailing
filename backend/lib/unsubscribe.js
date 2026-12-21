@@ -1,9 +1,9 @@
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 const ALGORITHM = 'aes-256-gcm';
 const KEY = Buffer.from(process.env.SECRET_KEY_UNSUBSCRIBE, 'hex');
 
-module.exports = {
+export default {
   encrypt: function (text) {
     const iv = crypto.randomBytes(12);
 

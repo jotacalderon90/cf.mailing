@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/08.config.smtp/controller.js';
 
-const controlador = require('./lib/08.config.smtp/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/config/smtp:

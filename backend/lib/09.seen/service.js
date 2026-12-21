@@ -1,12 +1,12 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import repository from '../_repository/_.js';
+const { mailing, mailing_seen } = repository;
 
-const { mailing, mailing_seen } = require('../_repository/_');
+import constants from './constants.js';
 
-const constants = require('./constants');
-
-module.exports = {
+export default {
   create: async function (input) {
     try {
       input.hash = input.hash.split('.png')[0];

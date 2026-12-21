@@ -1,14 +1,13 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import domain from '../domain.js';
+import view from '../view.js';
 
-const domain = require('../domain');
-const view = require('../view');
+import constants from './constants.js';
 
-const constants = require('./constants');
-
-module.exports = {
+export default {
   renderIndex: async function (req, res) {
     try {
       res.render(await view('mailing/01.index/_', req.headers.host), {

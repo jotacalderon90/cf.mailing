@@ -1,12 +1,12 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
 
-const constants = require('./constants');
+import repository from '../_repository/_.js';
+const { mailing, mailing_seen } = repository;
 
-const { mailing, mailing_seen } = require('../_repository/_');
-
-module.exports = {
+export default {
   read: async function (input) {
     try {
       const doc = await mailing.read(input.id);

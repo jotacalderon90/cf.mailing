@@ -1,13 +1,13 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import constants from './constants.js';
 
-const constants = require('./constants');
+import repository from '../_repository/_.js';
+const { mailing } = repository;
 
-const { mailing } = require('../_repository/_');
-
-module.exports = {
+export default {
   //Correos enviados
   correos: async function (host) {
     try {

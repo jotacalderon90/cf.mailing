@@ -1,11 +1,10 @@
-'use strict';
+import fs from 'fs';
 
-const fs = require('fs');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import render from 'cl.jotacalderon.cf.framework/lib/render.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const render = require('cl.jotacalderon.cf.framework/lib/render');
-
-const constants = require('./constants');
+import constants from './constants.js';
 
 const directory = process.cwd() + '/frontend/';
 
@@ -13,7 +12,7 @@ const getTemplateFolder = function (host) {
   return 'assets/domains/' + host + '/mailing/templates/';
 };
 
-module.exports = {
+export default {
   collection: async function (input) {
     try {
       const dir = directory + getTemplateFolder(input.host);

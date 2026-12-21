@@ -1,18 +1,17 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import domain from '../domain.js';
+import localip from '../localip.js';
 
-const domain = require('../domain');
-const localip = require('../localip');
-
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
 const validIps = process.env.NODE_ENV === 'production' ? process.env.IPS_VALIDAS.split(',') : [];
 
-module.exports = {
+export default {
   create: async function (req, res) {
     try {
       if (!req.user) {

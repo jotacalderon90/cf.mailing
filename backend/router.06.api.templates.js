@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/06.api.templates/controller.js';
 
-const controlador = require('./lib/06.api.templates/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/template/collection:

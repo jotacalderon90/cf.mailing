@@ -1,18 +1,18 @@
-'use strict';
+import fs from 'fs';
+import path from 'path';
 
-const fs = require('fs');
-const path = require('path');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from '../constants.js';
+import mailer from '../mailer.js';
+import domain from '../domain.js';
+import templates from '../templates.js';
 
-const constants = require('../constants');
-const mailer = require('../mailer');
-const domain = require('../domain');
-const templates = require('../templates');
+import repository from '../_repository/_.js';
+const { mailing, smtp } = repository;
 
-const { mailing, smtp } = require('../_repository/_');
-
-module.exports = {
+export default {
   fncToSend: async function () {
     try {
       logger.info('Cron fncToSend start');

@@ -1,10 +1,9 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
+import constants from './constants.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
-const constants = require('./constants');
-
-module.exports = {
+export default {
   favicon: async function (req, res) {
     try {
       if (process.env.NODE_ENV === 'production' && process.env.FRONT_MULTIDOMAIN === '1') {

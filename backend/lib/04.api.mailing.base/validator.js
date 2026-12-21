@@ -1,8 +1,6 @@
-'use strict';
+import { z } from 'zod';
 
-const { z } = require('zod');
-
-module.exports = {
+export default {
   total: z.object({
     to: z.string().trim().optional(),
   }),

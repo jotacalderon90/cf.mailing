@@ -1,12 +1,11 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import nodemailer from 'nodemailer';
 
-const nodemailer = require('nodemailer');
+import archivosprivadosSmtp from './archivosprivados.smtp.js';
 
-const archivosprivadosSmtp = require('./archivosprivados.smtp');
-
-const microsoftSmtp = require('./microsoft.smtp');
+import microsoftSmtp from './microsoft.smtp.js';
 
 class self {
   constructor() {
@@ -142,4 +141,4 @@ class self {
   }
 }
 
-module.exports = new self();
+export default new self();

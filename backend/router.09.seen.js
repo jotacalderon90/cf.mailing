@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/09.seen/controller.js';
 
-const controlador = require('./lib/09.seen/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /seen/{hash}:

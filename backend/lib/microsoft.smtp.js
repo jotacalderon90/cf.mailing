@@ -1,8 +1,7 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-
-module.exports = {
+export default {
   getToken: async function (client_id, client_secret, tenant_id) {
     
     const res = await fetch(

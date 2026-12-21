@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -9,4 +7,4 @@ _constants.error.rest.metadata = 'Error al obtener metadata de plantilla de corr
 _constants.error.rest.render = 'Error al renderizar plantilla de correo';
 _constants.error.rest.bad_template = 'Plantilla no encontrada';
 
-module.exports = _constants;
+export default _constants;

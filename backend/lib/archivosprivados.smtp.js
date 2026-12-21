@@ -1,10 +1,9 @@
-'use strict';
+import crypto from 'crypto';
 
-const crypto = require('crypto');
-
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
-const redis = require('cl.jotacalderon.cf.framework/lib/redis');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
+import redis from 'cl.jotacalderon.cf.framework/lib/redis.js';
 
 const apiBase = '/api/integration';
 
@@ -27,7 +26,7 @@ const getOptions = function(domain) {
   }
 }
 
-module.exports = {
+export default {
   
   getConfig: async function (domain, pathFile) {
     try {

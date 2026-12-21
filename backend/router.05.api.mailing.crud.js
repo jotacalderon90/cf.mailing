@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/05.api.mailing.crud/controller.js';
 
-const controlador = require('./lib/05.api.mailing.crud/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/mailing/{id}:

@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/07.api.to/controller.js';
 
-const controlador = require('./lib/07.api.to/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/to/correos:

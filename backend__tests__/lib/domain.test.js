@@ -1,6 +1,4 @@
-'use strict';
-
-const domain = require('../../backend/lib/domain');
+import domain from '../../backend/lib/domain.js';
 
 describe('domain', () => {
   test('getParentDomain retorna dominio padre', () => {
