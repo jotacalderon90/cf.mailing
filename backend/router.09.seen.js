@@ -9,6 +9,13 @@ export default {
    *       - ApiSeen
    *     summary: api para marcar correo como visto
    *     description: api para marcar correo como visto
+   *     parameters:
+   *       - in: path
+   *         name: hash
+   *         required: true
+   *         description: Hash identificador del correo (terminado en .png)
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: OK
@@ -30,6 +37,13 @@ export default {
    *     summary: api para ver info de vistos
    *     description: api para ver info de vistos
    *     x-roles: ['root','admin','mailing']
+   *     parameters:
+   *       - in: path
+   *         name: hash
+   *         required: true
+   *         description: Hash identificador del correo
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: OK
@@ -37,6 +51,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/seen/:hash/collection')
   //@method(['get'])

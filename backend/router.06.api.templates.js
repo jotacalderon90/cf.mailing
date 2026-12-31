@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/template/collection')
   //@method(['get'])
@@ -32,6 +34,13 @@ export default {
    *     summary: api para obtener metadata de plantilla
    *     description: api para obtener metadata de plantilla
    *     x-roles: ['root','admin','mailing']
+   *     parameters:
+   *       - in: path
+   *         name: name
+   *         required: true
+   *         description: Nombre de la plantilla de correo
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: OK
@@ -39,6 +48,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/template/metadata/:name')
   //@method(['get'])
@@ -54,6 +65,21 @@ export default {
    *     summary: api para renderizar plantilla de correo
    *     description: api para renderizar plantilla de correo
    *     x-roles: ['root','admin','mailing']
+   *     parameters:
+   *       - in: path
+   *         name: name
+   *         required: true
+   *         description: Nombre de la plantilla de correo
+   *         schema:
+   *           type: string
+   *     requestBody:
+   *       required: false
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             description: Variables dinámicas para renderizar la plantilla (validador con passthrough)
+   *             additionalProperties: true
    *     responses:
    *       200:
    *         description: OK
@@ -61,6 +87,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/template/render/:name')
   //@method(['post'])

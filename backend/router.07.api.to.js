@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/to/correos')
   //@method(['get'])
@@ -39,6 +41,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/to/subscritos')
   //@method(['get'])

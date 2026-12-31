@@ -56,6 +56,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/internal/mailing')
   //@method(['post'])

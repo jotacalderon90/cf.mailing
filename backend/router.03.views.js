@@ -17,6 +17,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/')
   //@method(['get'])
@@ -39,6 +41,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/form')
   //@method(['get'])
@@ -61,6 +65,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/admin/configuration')
   //@method(['get'])

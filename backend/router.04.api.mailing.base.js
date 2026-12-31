@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/mailing/total')
   //@method(['get'])
@@ -38,7 +40,7 @@ export default {
    *         required: true
    *         schema:
    *           type: string
-   *         description: Origen de la request
+   *         description: desde para obtención de colección
    *     responses:
    *       200:
    *         description: OK
@@ -46,6 +48,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/mailing/collection')
   //@method(['get'])

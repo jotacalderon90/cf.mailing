@@ -10,6 +10,13 @@ export default {
    *     summary: api para visualizar un correo
    *     description: api para visualizar un correo
    *     x-roles: ['root', 'admin', 'mailing']
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         description: Identificador del correo
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: OK
@@ -17,6 +24,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/mailing/:id')
   //@method(['get'])
@@ -32,6 +41,13 @@ export default {
    *     summary: api para eliminar un correo
    *     description: api para eliminar un correo
    *     x-roles: ['root']
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         description: Identificador del correo
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: OK
@@ -39,6 +55,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/mailing/:id')
   //@method(['delete'])
